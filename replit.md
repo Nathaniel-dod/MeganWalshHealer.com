@@ -43,7 +43,7 @@ A one-page practitioner website introducing services and collecting general enqu
 - Required page sequence: hero → services → about → contact form → shop → footer.
 - The shop is an affiliate showcase, not a local checkout. Preserve the user's exact DOD product links including `bg_ref=VwibG78uIw` and the general affiliate link `https://dod.live/meganwalsh`.
 - Display only the 3-month Daily Cleansing Tea; the user removed the other tea sizes from the shop.
-- Online services are Perfect Day Consults, Mediumship Readings and Intuitive Tarot Readings. All other services are in person in Michigan and surrounding areas, as specified by the user.
+- Online services are Perfect Day Consults, Mediumship Readings and Intuitive Tarot Readings. All other services are in person in Toledo, Ohio and nearby communities, as specified by the user.
 - The practitioner is Megan Walsh (the user corrected the earlier spelling “Meghan”). Use Megan in all public copy and metadata. The user supplied her portrait, a celestial hero background, the infinity logo, and first-person spiritual service copy.
 - Services: CellSonic Regeneration, Wolfe Non Surgical, Perfect Day Consults, Reiki Healing, Palm Readings, Intuitive Tarot Readings, Mediumship Readings, and Ordained Ministry.
 - The user designated docofdetoxtreatments.com as the source for WNS, CellSonic and Perfect Day descriptions. Adapt service explanations without importing other practitioners' credentials, pricing, session duration or lifetime-support offers.

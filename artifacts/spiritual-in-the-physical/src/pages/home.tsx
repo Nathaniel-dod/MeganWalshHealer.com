@@ -28,8 +28,8 @@ const serviceFormat = (service: Service) =>
   ONLINE_SERVICES.includes(service) ? 'Online' : 'In person';
 
 const SERVICES: { name: Exclude<Service, 'General enquiry'>; blurb: string }[] = [
-  { name: 'Wolfe Non Surgical', blurb: 'Wolfe Non Surgical is a focused, hands-on bodywork approach centred on areas of physical restriction. It focuses on scar tissue, inflammation, calcification and crystallization that may contribute to discomfort and limited movement. The aim is to support greater comfort, mobility and freedom of movement without surgery. Get in touch to discuss the areas you would like support with and what a session may involve.' },
-  { name: 'CellSonic Regeneration', blurb: 'CellSonic Regeneration uses Extracorporeal Shock Wave Therapy (ESWT): focused acoustic waves applied from outside the body. This non-invasive approach is designed to complement the body’s natural tissue-recovery processes and support comfort, mobility and recovery. It may also support circulation and a healthy inflammatory response. Get in touch to discuss your goals and whether this approach may be appropriate for you.' },
+  { name: 'Wolfe Non Surgical', blurb: 'Wolfe Non Surgical is a focused, hands-on bodywork approach centred on areas of physical restriction. Get in touch to discuss the areas you’d like to focus on and what a session involves.' },
+  { name: 'CellSonic Regeneration', blurb: 'CellSonic sessions use Extracorporeal Shock Wave Therapy (ESWT): focused acoustic waves applied from outside the body. Get in touch to discuss whether this approach is right for you.' },
   { name: 'Perfect Day Consults', blurb: 'A Perfect Day consultation brings nutritional, emotional and physical wellbeing into one personalised conversation. Together, we explore your goals and the areas of everyday life where you would like more support, with the aim of creating a clear, step-by-step strategy. It is an opportunity to ask questions, gain perspective and identify practical next steps for your wellbeing. Contact me to discuss consultation options.' },
   { name: 'Reiki Healing', blurb: 'Release the rush of everyday life and make room for stillness. Reiki is a gentle, holistic energy practice intended to encourage relaxation, inner peace and emotional balance. My goal is to support your natural sense of wellbeing, help ease everyday stress and create space for renewal. Each session is offered with love, respect and care for your individual journey.' },
   { name: 'Palm Readings', blurb: 'Your hands tell a story through the traditions of palmistry. Discover the symbolism of your palm lines in a personalised experience focused on self-awareness and on the physical and spiritual strengths that reflect your soul’s journey.' },
@@ -62,8 +62,8 @@ function Reveal({ children, delay = 0, className = '' }: { children: React.React
 function Mark({ className = '' }: { className?: string }) {
   // Logo crop: show infinity loops only; wordmark is set in live type.
   return (
-    <div className={`relative aspect-[1000/450] shrink-0 overflow-hidden ${className}`} aria-hidden="true">
-      <img src={LOGO} alt="" width={1000} height={666} className="absolute left-0 top-0 h-auto w-full max-w-none" />
+    <div className={`relative aspect-[1000/450] shrink-0 overflow-hidden ${className}`}>
+      <img src={LOGO} alt="Spiritual in the Physical logo" width={1000} height={666} className="absolute left-0 top-0 h-auto w-full max-w-none" />
     </div>
   );
 }
@@ -150,7 +150,7 @@ export default function Home() {
       <main id="top">
         {/* HERO */}
         <section className="relative flex min-h-[100dvh] items-center overflow-hidden px-5 pb-16 pt-28">
-          <img src={`${BASE}hero-celestial.png`} alt="" width={1024} height={576} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[72%_center]" data-testid="img-hero-bg" />
+          <img src={`${BASE}hero-celestial.png`} alt="Spiritual in the Physical, Megan Walsh, Toledo Ohio" width={1024} height={576} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[72%_center]" data-testid="img-hero-bg" />
           <div className="absolute inset-0 bg-gradient-to-r from-[hsl(40_33%_95%/0.96)] via-[hsl(40_33%_95%/0.8)] to-transparent md:via-[hsl(40_33%_95%/0.55)] md:to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background to-transparent" />
           <div className="relative mx-auto w-full max-w-6xl">
@@ -166,6 +166,9 @@ export default function Home() {
               >
                 A sacred space for healing, insight and connection.
               </motion.h1>
+              <motion.p initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.8 }} className="mt-7 max-w-lg text-lg font-medium leading-relaxed text-foreground">
+                Reiki, bodywork and spiritual readings in Toledo, Ohio and online.
+              </motion.p>
               <motion.p initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.8 }} className="mt-7 max-w-lg text-lg font-medium leading-relaxed text-foreground">
                 Step into a welcoming space where spirituality meets compassion and personal discovery. Whether you are seeking clarity, energetic balance or support during a season of change, you are welcome here exactly as you are.
               </motion.p>
@@ -187,7 +190,7 @@ export default function Home() {
             <Reveal>
               <p className="text-xs font-bold uppercase tracking-[0.28em] text-accent">Services</p>
               <h2 className="mt-3 max-w-xl font-serif text-4xl font-bold tracking-tight text-primary sm:text-5xl">Ways we can work together</h2>
-              <p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground">Perfect Day Consults, Mediumship Readings and Intuitive Tarot Readings are offered online. All other services are offered in person in Michigan and surrounding areas.</p>
+              <p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground">Perfect Day Consults, Mediumship Readings and Intuitive Tarot Readings are offered online. All other services are offered in person in Toledo, Ohio and nearby communities.</p>
               <p className="mt-3 text-sm text-muted-foreground">Choose a service below to explore the details.</p>
             </Reveal>
             <div className="mt-12 border-t-2 border-primary">
@@ -203,7 +206,7 @@ export default function Home() {
                       <ChevronDown className="mr-2 h-6 w-6 shrink-0 text-primary transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
                     </summary>
                     <div className="pb-8 pl-[3.75rem] md:pl-20">
-                      <p className="mb-3 text-sm font-semibold text-primary">{serviceFormat(s.name) === 'Online' ? 'Available online.' : 'Available in person in Michigan and surrounding areas.'}</p>
+                      <p className="mb-3 text-sm font-semibold text-primary">{serviceFormat(s.name) === 'Online' ? 'Available online.' : 'Available in person in Toledo, Ohio and nearby communities.'}</p>
                       <p className="max-w-3xl leading-relaxed text-muted-foreground">{s.blurb}</p>
                       <button onClick={() => choose(s.name)} className="mt-6 inline-flex items-center gap-2 rounded-md border-2 border-primary px-5 py-2.5 text-sm font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground" data-testid={`button-enquire-${i}`}>
                         Enquire about this <ArrowRight className="h-4 w-4" />
@@ -246,7 +249,7 @@ export default function Home() {
                 Tell me a little about <em className="text-accent">you</em>
               </h2>
               <p className="mt-6 text-muted-foreground">Send a note and choose the service you are curious about. There is no obligation.</p>
-              <p className="mt-4 leading-relaxed text-muted-foreground">Online: Perfect Day Consults, Mediumship Readings and Intuitive Tarot Readings. For all other services, I welcome in-person enquiries in Michigan and surrounding areas.</p>
+              <p className="mt-4 leading-relaxed text-muted-foreground">Online: Perfect Day Consults, Mediumship Readings and Intuitive Tarot Readings. For all other services, I welcome in-person enquiries in Toledo, Ohio and nearby communities.</p>
               <p className="mt-6 rounded-md border-l-4 border-accent bg-secondary p-4 text-sm text-secondary-foreground" data-testid="text-storage-note">
                 Your enquiry is sent to Megan through Web3Forms. Please do not include sensitive health information.
               </p>
@@ -273,7 +276,7 @@ export default function Home() {
                   </select>
                   {service !== 'General enquiry' && (
                     <p className="mt-2 text-sm text-muted-foreground" aria-live="polite">
-                      {serviceFormat(service) === 'Online' ? 'This service is offered online.' : 'This service is offered in person in Michigan and surrounding areas.'}
+                      {serviceFormat(service) === 'Online' ? 'This service is offered online.' : 'This service is offered in person in Toledo, Ohio and nearby communities.'}
                     </p>
                   )}
                 </div>

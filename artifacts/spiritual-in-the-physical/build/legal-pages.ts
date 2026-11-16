@@ -19,7 +19,7 @@ export const LEGAL_PAGES: LegalPage[] = [
       {
         heading: 'Who operates this site',
         paragraphs: [
-          'This site, Spiritual in the Physical, is operated by Megan Walsh. Services are offered in Michigan and surrounding areas, with Perfect Day Consults, Tarot and Mediumship readings available online.',
+          'This site, Spiritual in the Physical, is operated by Megan Walsh. Services are offered in Toledo, Ohio and nearby communities, with Perfect Day Consults, Tarot and Mediumship readings available online.',
           'This policy describes how information is handled when you use the website.',
         ],
       },

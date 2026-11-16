@@ -18,8 +18,8 @@ const field =
 
 function Mark({ className = '' }: { className?: string }) {
   return (
-    <div className={`relative aspect-[1000/450] shrink-0 overflow-hidden ${className}`} aria-hidden="true">
-      <img src={LOGO} alt="" width={1000} height={666} className="absolute left-0 top-0 h-auto w-full max-w-none" />
+    <div className={`relative aspect-[1000/450] shrink-0 overflow-hidden ${className}`}>
+      <img src={LOGO} alt="Spiritual in the Physical logo" width={1000} height={666} className="absolute left-0 top-0 h-auto w-full max-w-none" />
     </div>
   );
 }

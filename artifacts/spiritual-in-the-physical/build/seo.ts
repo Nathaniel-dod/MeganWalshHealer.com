@@ -4,8 +4,8 @@ import { LEGAL_PAGES, renderLegalPage } from './legal-pages';
 
 // User-approved canonical domain for the Cloudflare launch.
 export const SITE_ORIGIN = 'https://meganwalshhealer.com';
-const TITLE = 'Megan Walsh | Spiritual in the Physical, Michigan & Online';
-const DESCRIPTION = 'Explore Wolfe Non Surgical, CellSonic, Reiki and spiritual readings with Megan Walsh. In-person services in Michigan and online consultations and readings.';
+const TITLE = 'Megan Walsh | Spiritual in the Physical, Toledo, Ohio & Online';
+const DESCRIPTION = 'Reiki, palm readings, Wolfe Non Surgical bodywork and CellSonic sessions in Toledo, Ohio, plus online tarot, mediumship and Perfect Day consults.';
 const escape = (value: string) => value.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
 const url = (base: string, suffix = '') => new URL(`${base}${suffix}`, SITE_ORIGIN).href;
@@ -22,7 +22,7 @@ function graph(base: string) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Organization', '@id': business, name: 'Spiritual in the Physical', url: home, logo: url(base, 'logo.png'), founder: { '@id': person }, areaServed: { '@type': 'State', name: 'Michigan' } },
+      { '@type': 'Organization', '@id': business, name: 'Spiritual in the Physical', url: home, logo: url(base, 'logo.png'), founder: { '@id': person }, areaServed: { '@type': 'City', name: 'Toledo, Ohio' } },
       { '@type': 'Person', '@id': person, name: 'Megan Walsh', url: `${home}#about`, image: url(base, 'meghan-walsh.jpg'), worksFor: { '@id': business }, jobTitle: 'Spiritual practitioner and ordained minister' },
       { '@type': 'WebSite', '@id': `${home}#website`, url: home, name: 'Spiritual in the Physical', publisher: { '@id': business }, inLanguage: 'en-US' },
       { '@type': 'WebPage', '@id': `${home}#webpage`, url: home, name: TITLE, description: DESCRIPTION, isPartOf: { '@id': `${home}#website` }, about: { '@id': person }, primaryImageOfPage: { '@type': 'ImageObject', url: url(base, 'hero-celestial.png'), width: 1024, height: 576 } },
@@ -31,7 +31,7 @@ function graph(base: string) {
         provider: { '@id': business }, url: `${home}#services`,
         ...(online
           ? { availableChannel: { '@type': 'ServiceChannel', name: 'Online service', serviceUrl: `${home}#contact` } }
-          : { areaServed: { '@type': 'State', name: 'Michigan', description: 'Michigan and surrounding areas' } }),
+          : { areaServed: { '@type': 'City', name: 'Toledo, Ohio', description: 'Toledo, Ohio and nearby communities' } }),
       })),
     ],
   };
