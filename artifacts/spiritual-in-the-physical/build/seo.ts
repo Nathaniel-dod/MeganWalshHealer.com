@@ -51,7 +51,7 @@ export function seoHead(base: string, page?: (typeof LEGAL_PAGES)[number]) {
       { '@type': 'ListItem', position: 2, name: page.title, item: canonical },
     ] },
   } : graph(base);
-  return `<title>${escape(title)}</title>
+  return `<title>${escape(title)}</title>${page ? '' : '\n<meta name="google-site-verification" content="UJXgsj9ExnmUIRsT-917cVBUpM7tM_Um6c2JweDg-UA" />'}
 <meta name="description" content="${escape(description)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#25274f">
